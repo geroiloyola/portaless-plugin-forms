@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build plugin bundle
+        run: npm run build
+
+      - name: Run Vitest suite
+        run: npm test
+
+      - name: Verify Ed25519 + did:key signature offline
+        run: node scripts/verify-signature.mjs
+
+      - name: Ensure no private keys exist in repository
+        run: |
+          if find . -path './.git' -prune -o -path './node_modules' -prune -o \( -name '*.pem' -o -name '*.key' \) -print | grep -q .; then
+            echo "ERROR: Private key file (.pem/.key) found in repository!"
+            exit 1
+          fi
+          if grep -rn --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=dist --exclude=forms-plugin.test.ts --exclude=ci.yml "PRIVATE KEY" .; then
+            echo "ERROR: PRIVATE KEY material found in repository!"
+            exit 1
+          fi
+          echo "OK: 0 private keys in repository."

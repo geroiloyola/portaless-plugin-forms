@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "algorithm": "Ed25519",
+  "signerDid": "did:key:z6MkrYPryAQgcdExSwCquabDzHjfKunpeLpZT9rgjD8Uo8WC",
+  "signedAt": "2026-11-29T03:26:47.542Z",
+  "plugin": {
+    "name": "@portaless/plugin-forms",
+    "version": "0.1.0",
+    "trustTier": "official",
+    "publisherDid": "did:key:z6MkrYPryAQgcdExSwCquabDzHjfKunpeLpZT9rgjD8Uo8WC"
+  },
+  "files": {
+    "manifest.json": "f4c417bafed27317a31ea28d0566c755d5901f3b3f0c7ac5b37ea154e80539e4",
+    "dist/plugin-entry.js": "c1e6705adb95382513cf69871a5fbfecd3d6cdf71eed01e5b078ec2b1e50b221",
+    "src/forms-engine.ts": "1fcaf02da89a333353d7dcd76a015abc50a666d0609cf18866f3c4fa24c868b8",
+    "src/plugin-entry.ts": "1808c38b6cc223081894967511282cb69fd07ac0c636f742f98994aac28d9166"
+  },
+  "signature": "LVPyCIjZyE7MyjVzY3j7mU8TOc8A7oiAhL02BAaUx0KRma1BjIXAF/C8a4bSFoyxnofGwFwAT81lAsp/yHTKDw=="
+}

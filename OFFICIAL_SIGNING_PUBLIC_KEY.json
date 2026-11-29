@@ -1,0 +1,7 @@
+{
+  "algorithm": "Ed25519",
+  "did": "did:key:z6MkrYPryAQgcdExSwCquabDzHjfKunpeLpZT9rgjD8Uo8WC",
+  "publicKeyMultibase": "z6MkrYPryAQgcdExSwCquabDzHjfKunpeLpZT9rgjD8Uo8WC",
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAs5z8V7OJ3u4i9M0Se8wq+r6n0Ch2pqnQqY/+BZiDgtk=\n-----END PUBLIC KEY-----\n",
+  "createdAt": "2026-11-29T03:26:47.542Z"
+}

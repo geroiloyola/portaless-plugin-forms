@@ -1,0 +1,9 @@
+# Private keys and secrets (never commit)
+*.pem
+*.key
+.env*
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/

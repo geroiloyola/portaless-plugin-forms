@@ -1,0 +1,59 @@
+{
+  "name": "@portaless/plugin-forms",
+  "version": "0.1.0",
+  "description": "Bandeja de Formularios oficial para Portaless: validación estricta, anti-spam sin CAPTCHA, exportación CSV segura y contrato HTML compatible con CSP A-07.",
+  "license": "AGPL-3.0-or-later",
+  "author": "Gerardo Loyola",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/geroiloyola/portaless-plugin-forms.git"
+  },
+  "homepage": "https://github.com/geroiloyola/portaless-plugin-forms#readme",
+  "bugs": {
+    "url": "https://github.com/geroiloyola/portaless-plugin-forms/issues"
+  },
+  "keywords": [
+    "portaless",
+    "plugin",
+    "forms",
+    "anti-spam",
+    "csp",
+    "ed25519",
+    "did-key"
+  ],
+  "type": "module",
+  "main": "./dist/plugin-entry.js",
+  "types": "./dist/plugin-entry.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/plugin-entry.d.ts",
+      "import": "./dist/plugin-entry.js"
+    },
+    "./forms-engine": {
+      "types": "./dist/forms-engine.d.ts",
+      "import": "./dist/forms-engine.js"
+    }
+  },
+  "files": [
+    "dist",
+    "manifest.json",
+    "plugin-signature.json",
+    "OFFICIAL_SIGNING_PUBLIC_KEY.json",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild src/plugin-entry.ts --bundle --format=esm --platform=neutral --outfile=dist/plugin-entry.js",
+    "test": "vitest run",
+    "verify:signature": "node scripts/verify-signature.mjs",
+    "sign": "node scripts/sign-plugin.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "esbuild": "^0.27.0",
+    "typescript": "~5.6.3",
+    "vitest": "^3.0.5"
+  }
+}
